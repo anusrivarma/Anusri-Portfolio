@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { profile } from '../data/portfolio';
 import { useScrollLock } from '../hooks/smoothScroll';
 import { useMedia } from '../hooks/useMedia';
 import { EASE } from './fx';

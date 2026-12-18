@@ -1,13 +1,23 @@
+
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { achievements, certifications, education, experience, profile, projects, skillCategories } from '../data/portfolio';
-import { EASE, Magnetic, SectionHeading } from './fx';
+import {
+  achievements,
+  certifications,
+  education,
+  experience,
+  profile,
+  projects,
+  skillCategories,
+} from '../data/portfolio';
+import { EASE, SectionHeading } from './fx';
 
-/** THE FULL STORY — a designed resume preview plus view / download actions. */
-export default function ResumeSection({ onView }: { onView: () => void }) {
+/** THE FULL STORY — a designed resume preview. */
+export default function ResumeSection() {
   return (
     <>
       <SectionHeading kicker="The screenplay" title="The Full Story" />
+
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
         <motion.div
           initial={{ opacity: 0, y: 60, rotateX: 10 }}
@@ -20,15 +30,20 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
         </motion.div>
 
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="font-serif text-3xl italic leading-tight text-bone">Your story, in one place.</p>
+          <p className="font-serif text-3xl italic leading-tight text-bone">
+            Your story, in one place.
+          </p>
+
           <p className="mt-3 text-sm leading-relaxed text-mist">
             Education, projects, skills and achievements. Add your latest resume PDF here when ready.
           </p>
+
           <div className="mt-6 flex flex-col gap-3">
             <div className="glass flex min-h-12 items-center justify-center rounded-md px-6 text-center text-sm font-semibold text-mist">
               Resume PDF placeholder — add your file later
             </div>
           </div>
+
           <dl className="mt-8 grid grid-cols-3 gap-px overflow-hidden rounded-xl bg-white/10 text-center">
             {[
               { v: 'B.Tech', k: 'Education' },
@@ -36,8 +51,12 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
               { v: String(certifications.length), k: 'Certs' },
             ].map((s) => (
               <div key={s.k} className="bg-ink-2 px-2 py-4">
-                <dd className="font-display text-3xl leading-none text-bone">{s.v}</dd>
-                <dt className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-smoke">{s.k}</dt>
+                <dd className="font-display text-3xl leading-none text-bone">
+                  {s.v}
+                </dd>
+                <dt className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-smoke">
+                  {s.k}
+                </dt>
               </div>
             ))}
           </dl>
@@ -47,17 +66,27 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
   );
 }
 
-/** On phones the sheet starts as a teaser so the page keeps its pace; desktop shows it in full. */
+/** On phones the sheet starts as a teaser; desktop shows it in full. */
 function CollapsibleSheet() {
   const [open, setOpen] = useState(false);
+
   return (
     <div className="relative">
-      <div className={`overflow-hidden transition-[max-height] duration-700 ease-[var(--ease-cine)] md:max-h-none ${open ? 'max-h-[4000px]' : 'max-h-[560px]'}`}>
+      <div
+        className={`overflow-hidden transition-[max-height] duration-700 ease-[var(--ease-cine)] md:max-h-none ${
+          open ? 'max-h-[4000px]' : 'max-h-[560px]'
+        }`}
+      >
         <ResumeSheet />
       </div>
+
       {!open && (
         <div className="absolute inset-x-0 bottom-0 flex h-48 items-end justify-center rounded-b-2xl bg-gradient-to-t from-ink via-ink/85 to-transparent pb-4 md:hidden">
-          <button type="button" onClick={() => setOpen(true)} className="glass min-h-11 rounded-full px-5 text-sm font-semibold text-bone">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="glass min-h-11 rounded-full px-5 text-sm font-semibold text-bone"
+          >
             Read the full story ↓
           </button>
         </div>
@@ -67,27 +96,50 @@ function CollapsibleSheet() {
 }
 
 function H({ children }: { children: string }) {
-  return <h4 className="mb-3 mt-7 border-b border-white/10 pb-1.5 text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2 first:mt-0">{children}</h4>;
+  return (
+    <h4 className="mb-3 mt-7 border-b border-white/10 pb-1.5 text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2 first:mt-0">
+      {children}
+    </h4>
+  );
 }
 
 export function ResumeSheet() {
   return (
     <article className="relative overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#121218,#0c0c11)] p-6 ring-1 ring-white/10 sm:p-10">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-crimson-2/70 to-transparent" />
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-crimson-2/70 to-transparent"
+      />
+
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
         <div>
-          <p className="text-[10px] font-bold tracking-[0.34em] text-smoke">STARRING</p>
-          <h3 className="mt-1 font-display text-[clamp(1.9rem,4.4vw,3.2rem)] leading-[0.9] tracking-wide text-bone">{profile.fullName}</h3>
+          <p className="text-[10px] font-bold tracking-[0.34em] text-smoke">
+            STARRING
+          </p>
+          <h3 className="mt-1 font-display text-[clamp(1.9rem,4.4vw,3.2rem)] leading-[0.9] tracking-wide text-bone">
+            {profile.fullName}
+          </h3>
         </div>
+
         <div className="text-xs leading-relaxed text-mist sm:text-right">
           <a href={`mailto:${profile.email}`} className="block hover:text-bone">
             {profile.email}
           </a>
-          <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="hover:text-bone">
+          <a
+            href={profile.links.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-bone"
+          >
             LinkedIn ↗
           </a>
           {' · '}
-          <a href={profile.links.github} target="_blank" rel="noreferrer" className="hover:text-bone">
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-bone"
+          >
             GitHub ↗
           </a>
         </div>
@@ -121,7 +173,10 @@ export function ResumeSheet() {
               </div>
               <ul className="mt-2 space-y-1.5">
                 {x.points.map((p) => (
-                  <li key={p} className="flex gap-2 text-xs leading-relaxed text-mist">
+                  <li
+                    key={p}
+                    className="flex gap-2 text-xs leading-relaxed text-mist"
+                  >
                     <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-crimson-2" />
                     {p}
                   </li>
@@ -168,7 +223,13 @@ export function ResumeSheet() {
           <H>Certifications</H>
           <p className="text-xs leading-relaxed text-mist">
             {Array.from(new Set(certifications.map((c) => c.issuer)))
-              .map((iss) => `${iss}: ${certifications.filter((c) => c.issuer === iss).map((c) => c.name).join(', ')}`)
+              .map(
+                (iss) =>
+                  `${iss}: ${certifications
+                    .filter((c) => c.issuer === iss)
+                    .map((c) => c.name)
+                    .join(', ')}`,
+              )
               .join(' · ')}
           </p>
         </div>

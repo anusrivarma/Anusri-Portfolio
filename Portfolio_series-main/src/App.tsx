@@ -100,7 +100,7 @@ function Series() {
     picks: <TopPicks />,
     skills: <Skills />,
     moments: <Achievements />,
-    story: <ResumeSection onView={() => setResumeOpen(true)} />,
+    story: <ResumeSection />,
   };
 
   return (
