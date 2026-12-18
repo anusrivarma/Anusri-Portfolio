@@ -20,10 +20,10 @@ export const profile = {
   },
   resumePdf: '',
   portrait: {
-  src: '/assets/anu.webp',
-  srcSet: '/assets/anu.webp',
-  alt: 'Sai Anusri Varma profile photo'
-},
+    src: '/assets/anu.webp',
+    srcSet: '/assets/anu.webp',
+    alt: 'Sai Anusri Varma profile photo'
+  },
   interests: [
     'Exploring New Technologies',
     'Data Analysis & Visualization',
@@ -190,25 +190,25 @@ export type Achievement = {
 
 export const achievements: Achievement[] = [
   {
-    id: 'hackathon',
-    title: 'Hackathon Participation',
-    org: 'Add event name',
-    detail: 'Add your hackathon details here.',
+    id: 'hacksprint-2',
+    title: 'HACKSPRINT 2.0',
+    org: 'Aditya Institute of Technology and Management (AITAM), Tekkali',
+    detail: 'Participated in a National Level Hackathon held on 28–29 August 2026.',
     laurel: 'Participation'
   },
   {
-    id: 'workshop-1',
-    title: 'Technical Workshop',
-    org: 'Add workshop name',
-    detail: 'Add workshop details here.',
-    laurel: 'Workshop'
+    id: 'iot-ai-esp32',
+    title: 'Build Smart Solutions: IoT & AI with ESP32',
+    org: 'Department of Artificial Intelligence and Machine Learning, Aditya University',
+    detail: 'Successfully completed a five-day hands-on workshop from 3–7 August 2026.',
+    laurel: 'Certificate of Excellence'
   },
   {
-    id: 'workshop-2',
-    title: 'Technical Workshop',
-    org: 'Add workshop name',
-    detail: 'Add workshop details here.',
-    laurel: 'Workshop'
+    id: 'building-smart-portfolio',
+    title: 'Building Smart Portfolio',
+    org: 'Chanakya Capital Club, Aditya University',
+    detail: 'Participated in the event held on 6 and 17 April 2026.',
+    laurel: 'Participation'
   }
 ];
 
